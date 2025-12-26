@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background: url("assets/bg-home.jpg") center/cover fixed, black; }
+  .overlay { background: rgba(0,0,0,0.85); }
+  .terminal {
+    background: #010615;
+    box-shadow: 0 0 20px rgba(0,255,200,0.3);
+  }
+  .scanline::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body class="font-mono text-green-400 scanline">
+
+<div class="overlay min-h-screen">
+
+<nav class="flex justify-between p-6 border-b border-green-600">
+  <span class="text-xl font-bold">Indudhar H S</span>
+  <div class="space-x-6">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="flex items-center justify-center min-h-screen">
+  <div class="terminal p-6 rounded-lg w-full max-w-3xl">
+    <div id="output" class="h-72 overflow-y-auto mb-2"></div>
+    <input id="cmd" class="w-full bg-black text-green-400 outline-none px-2 py-1" placeholder="type 'help'..." />
+  </div>
+</section>
+
+</div>
+
+<script>
+const output = document.getElementById("output");
+const cmd = document.getElementById("cmd");
+
+function print(msg) {
+  output.innerHTML += `<div>${msg}</div>`;
+  output.scrollTop = output.scrollHeight;
+}
+
+const commands = {
+  help: () => print("Commands: help, about, projects, resume, contact, scan, clear"),
+  about: () => {
+    print("Redirecting to About...");
+    setTimeout(() => window.location.href = "about.html", 600);
+  },
+  projects: () => {
+    print("Loading Projects...");
+    setTimeout(() => window.location.href = "projects.html", 600);
+  },
+  resume: () => {
+    print("Opening Resume...");
+    setTimeout(() => window.location.href = "resume.html", 600);
+  },
+  contact: () => {
+    print("Secure contact channel...");
+    setTimeout(() => window.location.href = "contact.html", 600);
+  },
+  scan: () => print("Network scan in progress... no threats found."),
+  clear: () => output.innerHTML = ""
+};
+
+cmd.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const value = cmd.value.trim().toLowerCase();
+    print(`> ${value}`);
+    (commands[value] || (() => print("Unknown. Type 'help'")) )();
+    cmd.value = "";
+  }
+});
+
+print("Cyber Interface Online.");
+print("Type 'help' to list commands.");
+</script>
+</body>
+</html>
